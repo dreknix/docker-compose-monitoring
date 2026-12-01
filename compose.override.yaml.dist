@@ -1,0 +1,19 @@
+---
+
+services:
+
+  prometheus:
+    labels:
+      - "traefik.http.routers.prometheus.middlewares=chain-whitelist@file,prometheus-auth"
+      - "traefik.http.middlewares.prometheus-auth.basicauth.users=${HTTP_AUTH_USER}"
+
+  grafana:
+    labels:
+      - "traefik.http.routers.grafana.middlewares=chain-whitelist@file"
+
+  alertmanager:
+    labels:
+      - "traefik.http.routers.alertmanager.middlewares=chain-whitelist@file,alertmanager-auth"
+      - "traefik.http.middlewares.alertmanager-auth.basicauth.users=${HTTP_AUTH_USER}"
+
+...
