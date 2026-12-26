@@ -66,7 +66,7 @@ services:
 
   cadvisor:
     container_name: monitoring_cadvisor
-    image: ghcr.io/google/cadvisor:v0.61.1
+    image: ghcr.io/google/cadvisor:v0.62.0
     networks:
       - backend
     volumes:
